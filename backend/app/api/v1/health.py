@@ -20,6 +20,7 @@ class HealthResponse(BaseModel):
 
     status: str
     app_name: str
+    version: str
 
 
 @router.get("/health", response_model=HealthResponse)
@@ -31,4 +32,4 @@ def health_check() -> HealthResponse:
     what makes it reliable for frequent polling by load balancers.
     """
     logger.debug("Health check requested")
-    return HealthResponse(status="ok", app_name="AI Research Assistant")
+    return HealthResponse(status="ok", app_name="AI Research Assistant", version="0.1.0")

@@ -2,6 +2,7 @@
 
 from fastapi import FastAPI
 
+from app.api.v1.documents import router as documents_router
 from app.api.v1.health import router as health_router
 from app.core.config import get_settings
 from app.logging_config import configure_logging
@@ -16,3 +17,4 @@ app = FastAPI(
 )
 
 app.include_router(health_router)
+app.include_router(documents_router)

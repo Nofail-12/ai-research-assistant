@@ -19,3 +19,4 @@ def test_health_check_response_shape() -> None:
     data = response.json()
     assert data["status"] == "ok"
     assert "app_name" in data
+    assert data["version"] == "0.1.0"
