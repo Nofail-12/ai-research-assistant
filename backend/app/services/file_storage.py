@@ -73,7 +73,7 @@ class FileStorageService:
         )
 
         return DocumentUploadResponse(
-            document_id=stored_filename.split("_")[0],
+            document_id=Path(stored_filename).stem,
             original_filename=upload_file.filename or "unknown",
             stored_filename=stored_filename,
             size_bytes=len(contents),
