@@ -2,7 +2,9 @@
 
 from fastapi import FastAPI
 
+from app.api.v1.chunking import router as chunking_router
 from app.api.v1.documents import router as documents_router
+from app.api.v1.embeddings import router as embeddings_router
 from app.api.v1.extraction import router as extraction_router
 from app.api.v1.health import router as health_router
 from app.core.config import get_settings
@@ -14,9 +16,11 @@ configure_logging(debug=settings.debug)
 app = FastAPI(
     title=settings.app_name,
     description="RAG-based AI research assistant for students.",
-    version="0.1.0",
+    version=settings.app_version,
 )
 
 app.include_router(health_router)
 app.include_router(documents_router)
 app.include_router(extraction_router)
+app.include_router(chunking_router)
+app.include_router(embeddings_router)

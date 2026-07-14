@@ -2,7 +2,7 @@
 
 import logging
 
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 
 from app.core.config import Settings, get_settings
 from app.exceptions import EmptyFileError, FileTooLargeError, UnsupportedFileTypeError
@@ -34,7 +34,7 @@ def get_file_storage_service(
     status_code=status.HTTP_201_CREATED,
 )
 async def upload_document(
-    file: UploadFile,
+    file: UploadFile = File(..., description="PDF document to upload"),
     storage_service: FileStorageService = Depends(get_file_storage_service),
 ) -> DocumentUploadResponse:
     """Upload a PDF document for later processing.

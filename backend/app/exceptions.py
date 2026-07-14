@@ -18,14 +18,12 @@ class DocumentNotFoundError(Exception):
 
 
 class CorruptedPDFError(Exception):
-    """Raised when a PDF file cannot be opened/parsed at all."""
+    """Raised when a PDF file cannot be opened or parsed at all."""
 
 
 class NoExtractableTextError(Exception):
-    """Raised when a PDF has zero pages with any extractable text.
+    """Raised when a PDF has zero pages with any extractable text."""
 
-    This typically means the PDF is a scanned image with no OCR text
-    layer. We surface this clearly rather than silently returning
-    empty results, since the caller needs to know OCR would be
-    required — a feature we are not building in this milestone.
-    """
+
+class EmbeddingModelUnavailableError(Exception):
+    """Raised when the embedding model dependency cannot be loaded."""
