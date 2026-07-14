@@ -27,6 +27,13 @@ class Settings(BaseSettings):
     embedding_batch_size: int = 32
     normalize_embeddings: bool = True
 
+    # --- New: vector store settings ---
+    vector_store_backend: str = "memory"
+    vector_store_path: Path = Path("storage/vector_store")
+    vector_store_collection_name: str = "student_documents"
+    vector_top_k: int = 5
+    vector_search_overfetch_factor: int = 5
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 

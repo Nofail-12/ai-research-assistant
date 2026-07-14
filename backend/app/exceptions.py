@@ -27,3 +27,7 @@ class NoExtractableTextError(Exception):
 
 class EmbeddingModelUnavailableError(Exception):
     """Raised when the embedding model dependency cannot be loaded."""
+
+
+class VectorStoreUnavailableError(Exception):
+    """Raised when a requested vector store backend cannot be created."""

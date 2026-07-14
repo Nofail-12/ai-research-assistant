@@ -1,6 +1,6 @@
 # AI Research Assistant Backend
 
-Milestone 4 adds dense embeddings on top of upload, extraction, and chunking:
+Milestone 5 adds vector storage and similarity search on top of embeddings:
 
 - FastAPI application startup
 - Health check endpoint
@@ -10,12 +10,24 @@ Milestone 4 adds dense embeddings on top of upload, extraction, and chunking:
 - Human-friendly page numbering
 - Recursive text chunking with overlap
 - Batch embeddings with Sentence Transformers
+- Vector storage and similarity search
+- Optional FAISS and ChromaDB backends
 
 ## Setup
 
 1. Create and activate a virtual environment.
 2. Install dependencies with `pip install -r requirements.txt`.
 3. Run the API with `uvicorn app.main:app --reload --port 8000`.
+
+## Vector Store Backends
+
+The app supports three backends:
+
+- `memory` - default development backend with JSONL persistence
+- `faiss` - fast approximate/similarity search backend if `faiss-cpu` is installed
+- `chroma` - persistent vector database if `chromadb` is installed
+
+If the requested backend cannot be loaded, the app falls back to `memory` and logs a warning.
 
 ## API Endpoints
 
@@ -47,6 +59,13 @@ Milestone 4 adds dense embeddings on top of upload, extraction, and chunking:
   - Returns dense vectors for each chunk.
   - Uses Sentence Transformers in production.
 
+- `POST /api/v1/vector-store/index`
+  - Stores embedded chunks in the selected vector backend.
+
+- `POST /api/v1/vector-store/search`
+  - Embeds a natural-language query and searches the vector store for similar chunks.
+  - Optional document filters let you restrict search to a subset of uploaded documents.
+
 ## API Docs
 
 FastAPI generates interactive documentation automatically:
@@ -69,9 +88,11 @@ Recommended test coverage for this milestone:
 - extraction endpoint integration test
 - chunking endpoint integration test
 - embeddings endpoint integration test
+- vector store indexing/search integration test
 - extraction service unit test
 - chunking service unit test
 - embedding service unit test
+- vector store service unit test
 
 ## Folder Structure
 
@@ -84,6 +105,7 @@ backend/
       extraction.py
       chunking.py
       embeddings.py
+      vector_store.py
     core/
       config.py
     schemas/
@@ -91,11 +113,14 @@ backend/
       extraction.py
       chunk.py
       embedding.py
+      vector_store.py
     services/
       file_storage.py
       extraction_service.py
       chunking_service.py
       embedding_service.py
+      vector_store_backend.py
+      vector_store_service.py
     main.py
   tests/
     conftest.py
@@ -104,11 +129,14 @@ backend/
     test_extraction.py
     test_chunking.py
     test_embeddings.py
+    test_vector_store.py
     test_extraction_service.py
     test_chunking_service.py
     test_embedding_service.py
+    test_vector_store_service.py
     test_file_storage.py
   storage/uploads/
+  storage/vector_store/
 ```
 
 ## Notes
@@ -117,5 +145,6 @@ backend/
 - The generated filename prevents path traversal and collisions.
 - The extraction service caches results in memory for repeated reads of the same file.
 - The chunking service uses recursive splitting to preserve coherent text boundaries.
-- The embedding service loads Sentence Transformers lazily so the API can fail cleanly if the dependency is missing.
-- Later milestones will add vector databases, retrieval, and RAG.
+- The embedding service loads Sentence Transformers lazily.
+- The vector store service can use FAISS, ChromaDB, or a persistent memory backend.
+- Later milestones will add retrieval-augmented generation on top of the vector store.

@@ -15,6 +15,8 @@ def test_settings(tmp_path: Path) -> Settings:
     """Create isolated settings for each test run."""
     return Settings(
         upload_dir=tmp_path / "uploads",
+        vector_store_path=tmp_path / "vector_store",
+        vector_store_backend="memory",
         debug=False,
         app_name="AI Research Assistant",
         app_version="0.1.0",

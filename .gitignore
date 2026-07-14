@@ -4,6 +4,7 @@ backend/__pycache__/
 backend/**/__pycache__/
 backend/.pytest_cache/
 backend/storage/uploads/
+backend/storage/vector_store/
 *.pyc
 
 # Environment secrets - never commit real .env files
